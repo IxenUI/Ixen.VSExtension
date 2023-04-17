@@ -1,4 +1,5 @@
 ﻿using Ixen.Core.Language.Xns;
+using Ixen.VSExtension.Tag.Xns;
 using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Classification;
 using Microsoft.VisualStudio.Text.Tagging;

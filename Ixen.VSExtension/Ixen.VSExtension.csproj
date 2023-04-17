@@ -48,14 +48,14 @@
   <ItemGroup>
     <Compile Include="Classification\Xns\Formats\XnsStyleValueFormatDefinition.cs" />
     <Compile Include="Classification\Xns\XnsClassifierProvider.cs" />
-    <Compile Include="Classification\Xns\XnsTokenTagger.cs" />
-    <Compile Include="Classification\Xns\XnsTokenTagProvider.cs" />
+    <Compile Include="Tag\Xns\XnsTokenTagger.cs" />
+    <Compile Include="Tag\Xns\XnsTokenTagProvider.cs" />
     <Compile Include="Classification\Xns\Formats\XnsStyleNameFormatDefinition.cs" />
     <Compile Include="Classification\Xns\Formats\XnsClassIdentifierFormatDefinition.cs" />
     <Compile Include="Classification\Xns\XnsClassificationsTypes.cs" />
     <Compile Include="Classification\Xns\XnsClassifier.cs" />
     <Compile Include="Classification\Xns\XnsTypeDefinitions.cs" />
-    <Compile Include="Classification\Xns\XnsTokenTag.cs" />
+    <Compile Include="Tag\Xns\XnsTokenTag.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
     <Compile Include="Ixen.VSExtensionPackage.cs" />
   </ItemGroup>

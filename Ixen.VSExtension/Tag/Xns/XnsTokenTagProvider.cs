@@ -4,7 +4,7 @@ using Microsoft.VisualStudio.Text.Tagging;
 using Microsoft.VisualStudio.Utilities;
 using System.ComponentModel.Composition;
 
-namespace Ixen.VSExtension.Classification.Xns
+namespace Ixen.VSExtension.Tag.Xns
 {
     [Export(typeof(ITaggerProvider))]
     [ContentType(XnsInfos.ContentType)]

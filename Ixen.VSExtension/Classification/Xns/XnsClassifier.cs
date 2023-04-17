@@ -1,9 +1,12 @@
 ﻿using Ixen.Core.Language.Xns;
+using Ixen.VSExtension.Tag.Xns;
 using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Classification;
 using Microsoft.VisualStudio.Text.Tagging;
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Windows.Documents;
 
 namespace Ixen.VSExtension.Classification.Xns
 {
@@ -16,6 +19,7 @@ namespace Ixen.VSExtension.Classification.Xns
         public XnsClassifier(ITextBuffer buffer, ITagAggregator<XnsTokenTag> tagAggregator, IClassificationTypeRegistryService typeService)
         {
             _buffer = buffer;
+            _buffer.Changed += Buffer_Changed;
             _aggregator = tagAggregator;
 
             _tokenTypes = new()
@@ -26,14 +30,20 @@ namespace Ixen.VSExtension.Classification.Xns
             };
         }
 
-        public event EventHandler<SnapshotSpanEventArgs> TagsChanged
+        private void Buffer_Changed(object sender, TextContentChangedEventArgs e)
         {
-            add {}
-            remove {}
+            TagsChanged?.Invoke(this, new SnapshotSpanEventArgs(new SnapshotSpan(e.After, 0, e.After.Length)));
         }
+
+        public event EventHandler<SnapshotSpanEventArgs> TagsChanged;
 
         public IEnumerable<ITagSpan<ClassificationTag>> GetTags(NormalizedSnapshotSpanCollection spans)
         {
+            if (spans.Count == 0)
+            {
+                yield break;
+            }
+
             XnsTokenType type;
             foreach (var tagSpan in _aggregator.GetTags(spans))
             {

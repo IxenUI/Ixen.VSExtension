@@ -1,7 +1,7 @@
 ﻿using Ixen.Core.Language.Xns;
 using Microsoft.VisualStudio.Text.Tagging;
 
-namespace Ixen.VSExtension.Classification.Xns
+namespace Ixen.VSExtension.Tag.Xns
 {
     internal class XnsTokenTag : ITag
     {

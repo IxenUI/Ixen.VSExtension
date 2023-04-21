@@ -17,11 +17,11 @@ namespace Ixen.VSExtension.Classification.Xns
         internal IClassificationTypeRegistryService ClassificationTypeRegistry = null;
 
         [Import]
-        internal IBufferTagAggregatorFactoryService aggregatorFactory = null;
+        internal IBufferTagAggregatorFactoryService AggregatorFactory = null;
 
         public ITagger<T> CreateTagger<T>(ITextBuffer buffer) where T : ITag
         {
-            var tagAggregator = aggregatorFactory.CreateTagAggregator<XnsTokenTag>(buffer);
+            var tagAggregator = AggregatorFactory.CreateTagAggregator<XnsTokenTag>(buffer);
             return new XnsClassifier(buffer, tagAggregator, ClassificationTypeRegistry) as ITagger<T>;
         }
     }

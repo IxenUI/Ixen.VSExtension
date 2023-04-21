@@ -6,13 +6,13 @@ namespace Ixen.VSExtension.Classification.Xns
 {
     internal static class XnsClassificationsTypes
     {
-        public const string ClassIdentifier = nameof(XnsClassIdentifier);
+        public const string ClassName = nameof(XnsClassName);
         public const string StyleName = nameof(XnsStyleName);
         public const string StyleValue = nameof(XnsStyleValue);
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(ClassIdentifier)]
-        public static ClassificationTypeDefinition XnsClassIdentifier = null;
+        [Name(ClassName)]
+        public static ClassificationTypeDefinition XnsClassName = null;
 
         [Export(typeof(ClassificationTypeDefinition))]
         [Name(StyleName)]

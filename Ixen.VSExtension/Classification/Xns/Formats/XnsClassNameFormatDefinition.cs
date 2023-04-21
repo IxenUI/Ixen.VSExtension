@@ -6,15 +6,15 @@ using System.Windows.Media;
 namespace Ixen.VSExtension.Classification.Xns.Formats
 {
     [Export(typeof(EditorFormatDefinition))]
-    [ClassificationType(ClassificationTypeNames = XnsClassificationsTypes.ClassIdentifier)]
-    [Name(XnsClassificationsTypes.ClassIdentifier)]
+    [ClassificationType(ClassificationTypeNames = XnsClassificationsTypes.ClassName)]
+    [Name(XnsClassificationsTypes.ClassName)]
     [UserVisible(true)]
     [Order(Before = Priority.Default)]
-    internal sealed class XnsClassIdentifierFormatDefinition : ClassificationFormatDefinition
+    internal sealed class XnlClassNameFormatDefinition : ClassificationFormatDefinition
     {
-        public XnsClassIdentifierFormatDefinition()
+        public XnlClassNameFormatDefinition()
         {
-            DisplayName = "Class identifier";
+            DisplayName = "Class name";
             ForegroundColor = Colors.Crimson;
             IsBold = true;
         }

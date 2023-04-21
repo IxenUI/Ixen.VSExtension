@@ -46,12 +46,24 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Classification\Xnl\Formats\XnlPropertyValueDelimiterFormatDefinition.cs" />
+    <Compile Include="Classification\Xnl\Formats\XnlPropertyValueFormatDefinition.cs" />
+    <Compile Include="Classification\Xnl\Formats\XnlPropertyNameFormatDefinition.cs" />
+    <Compile Include="Classification\Xnl\Formats\XnlElementTypeNameFormatDefinition.cs" />
+    <Compile Include="Classification\Xnl\Formats\XnlElementNameFormatDefinition.cs" />
+    <Compile Include="Classification\Xnl\XnlTypeDefinitions.cs" />
+    <Compile Include="Classification\Xnl\XnlClassifierProvider.cs" />
+    <Compile Include="Classification\Xnl\XnlClassificationsTypes.cs" />
+    <Compile Include="Classification\Xnl\XnlClassifier.cs" />
     <Compile Include="Classification\Xns\Formats\XnsStyleValueFormatDefinition.cs" />
     <Compile Include="Classification\Xns\XnsClassifierProvider.cs" />
+    <Compile Include="Tag\Xnl\XnlTokenTag.cs" />
+    <Compile Include="Tag\Xnl\XnlTokenTagger.cs" />
+    <Compile Include="Tag\Xnl\XnlTokenTagProvider.cs" />
     <Compile Include="Tag\Xns\XnsTokenTagger.cs" />
     <Compile Include="Tag\Xns\XnsTokenTagProvider.cs" />
     <Compile Include="Classification\Xns\Formats\XnsStyleNameFormatDefinition.cs" />
-    <Compile Include="Classification\Xns\Formats\XnsClassIdentifierFormatDefinition.cs" />
+    <Compile Include="Classification\Xns\Formats\XnsClassNameFormatDefinition.cs" />
     <Compile Include="Classification\Xns\XnsClassificationsTypes.cs" />
     <Compile Include="Classification\Xns\XnsClassifier.cs" />
     <Compile Include="Classification\Xns\XnsTypeDefinitions.cs" />
@@ -91,6 +103,7 @@
       <Name>Ixen.Core</Name>
     </ProjectReference>
   </ItemGroup>
+  <ItemGroup />
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <Import Project="$(VSToolsPath)\VSSDK\Microsoft.VsSDK.targets" Condition="'$(VSToolsPath)' != ''" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

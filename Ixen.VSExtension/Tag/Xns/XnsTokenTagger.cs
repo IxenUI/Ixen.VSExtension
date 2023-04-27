@@ -33,7 +33,10 @@ namespace Ixen.VSExtension.Tag.Xns
         public IEnumerable<ITagSpan<XnsTokenTag>> GetTags(NormalizedSnapshotSpanCollection spans)
         {
             SnapshotSpan tokenSpan;
-            int startPosition, endPosition;
+            int startPosition;
+            int endPosition;
+            int spanPosition;
+            int spanLength;
 
             foreach (var span in spans)
             {
@@ -42,7 +45,10 @@ namespace Ixen.VSExtension.Tag.Xns
 
                 foreach (var token in _source.GetTokens(startPosition, endPosition))
                 {
-                    tokenSpan = new SnapshotSpan(span.Snapshot, new Span(token.Index, token.Content.Length));
+                    spanPosition = Math.Max(token.Index, startPosition);
+                    spanLength = Math.Min(token.Content.Length, endPosition - spanPosition);
+                    tokenSpan = new SnapshotSpan(span.Snapshot, new Span(spanPosition, spanLength));
+
                     if (tokenSpan.IntersectsWith(span))
                     {
                         yield return new TagSpan<XnsTokenTag>(tokenSpan, new XnsTokenTag(token));

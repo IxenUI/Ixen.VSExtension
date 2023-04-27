@@ -25,6 +25,7 @@ namespace Ixen.VSExtension.Classification.Xns
             _tokenTypes = new()
             {
                 { XnsTokenType.ClassName, typeService.GetClassificationType(XnsClassificationsTypes.ClassName) },
+                { XnsTokenType.Comment, typeService.GetClassificationType(XnsClassificationsTypes.Comment) },
                 { XnsTokenType.StyleName, typeService.GetClassificationType(XnsClassificationsTypes.StyleName) },
                 { XnsTokenType.StyleValue, typeService.GetClassificationType(XnsClassificationsTypes.StyleValue) }
             };

@@ -51,10 +51,12 @@
     <Compile Include="Classification\Xnl\Formats\XnlPropertyNameFormatDefinition.cs" />
     <Compile Include="Classification\Xnl\Formats\XnlElementTypeNameFormatDefinition.cs" />
     <Compile Include="Classification\Xnl\Formats\XnlElementNameFormatDefinition.cs" />
+    <Compile Include="Classification\Xnl\Formats\XnlCommentFormatDefinition.cs" />
     <Compile Include="Classification\Xnl\XnlTypeDefinitions.cs" />
     <Compile Include="Classification\Xnl\XnlClassifierProvider.cs" />
     <Compile Include="Classification\Xnl\XnlClassificationsTypes.cs" />
     <Compile Include="Classification\Xnl\XnlClassifier.cs" />
+    <Compile Include="Classification\Xns\Formats\XnsCommentFormatDefinition.cs" />
     <Compile Include="Classification\Xns\Formats\XnsStyleValueFormatDefinition.cs" />
     <Compile Include="Classification\Xns\XnsClassifierProvider.cs" />
     <Compile Include="Tag\Xnl\XnlTokenTag.cs" />

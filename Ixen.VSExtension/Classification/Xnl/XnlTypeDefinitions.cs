@@ -7,13 +7,13 @@ namespace Ixen.VSExtension.Classification.Xns
     internal class XnlTypeDefinitions
     {
         [Export]
-        [Name(XnlInfos.ContentType)]
+        [Name(XnlInfos.CONTENT_TYPE)]
         [BaseDefinition("code")]
         public static ContentTypeDefinition XnlContentTypeDefinition;
 
         [Export]
-        [FileExtension(XnlInfos.Extension)]
-        [ContentType(XnlInfos.ContentType)]
+        [FileExtension(XnlInfos.EXTENSION)]
+        [ContentType(XnlInfos.CONTENT_TYPE)]
         public static FileExtensionToContentTypeDefinition XnlFileExtensionDefinition;
     }
 }

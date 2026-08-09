@@ -6,8 +6,8 @@ using System.Windows.Media;
 namespace Ixen.VSExtension.Classification.Xns.Formats
 {
     [Export(typeof(EditorFormatDefinition))]
-    [ClassificationType(ClassificationTypeNames = XnsClassificationsTypes.Comment)]
-    [Name(XnsClassificationsTypes.Comment)]
+    [ClassificationType(ClassificationTypeNames = XnsClassificationsTypes.COMMENT)]
+    [Name(XnsClassificationsTypes.COMMENT)]
     [UserVisible(true)]
     [Order(Before = Priority.Default)]
     internal sealed class XnsCommentFormatDefinition : ClassificationFormatDefinition

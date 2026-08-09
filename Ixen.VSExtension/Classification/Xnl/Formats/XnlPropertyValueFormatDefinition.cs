@@ -6,8 +6,8 @@ using System.Windows.Media;
 namespace Ixen.VSExtension.Classification.Xnl.Formats
 {
     [Export(typeof(EditorFormatDefinition))]
-    [ClassificationType(ClassificationTypeNames = XnlClassificationsTypes.PropertyValue)]
-    [Name(XnlClassificationsTypes.PropertyValue)]
+    [ClassificationType(ClassificationTypeNames = XnlClassificationsTypes.PROPERTY_VALUE)]
+    [Name(XnlClassificationsTypes.PROPERTY_VALUE)]
     [UserVisible(true)]
     [Order(Before = Priority.Default)]
     internal sealed class XnlPropertyValueFormatDefinition : ClassificationFormatDefinition

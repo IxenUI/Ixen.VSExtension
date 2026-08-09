@@ -7,35 +7,35 @@ namespace Ixen.VSExtension.Classification.Xnl
 {
     internal static class XnlClassificationsTypes
     {
-        public const string Comment = nameof(XnlComment);
-        public const string ElementName = nameof(XnlElementName);
-        public const string ElementTypeName = nameof(XnlElementTypeName);
-        public const string PropertyName = nameof(XnlPropertyName);
-        public const string PropertyValue = nameof(XnlPropertyValue);
-        public const string PropertyValueDelimiter = nameof(XnlPropertyValueDelimiter);
+        public const string COMMENT = nameof(XnlComment);
+        public const string ELEMENT_NAME = nameof(XnlElementName);
+        public const string ELEMENT_TYPE_NAME = nameof(XnlElementTypeName);
+        public const string PROPERTY_NAME = nameof(XnlPropertyName);
+        public const string PROPERTY_VALUE = nameof(XnlPropertyValue);
+        public const string PROPERTY_VALUE_DELIMITER = nameof(XnlPropertyValueDelimiter);
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(Comment)]
+        [Name(COMMENT)]
         public static ClassificationTypeDefinition XnlComment = null;
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(ElementName)]
+        [Name(ELEMENT_NAME)]
         public static ClassificationTypeDefinition XnlElementName = null;
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(ElementTypeName)]
+        [Name(ELEMENT_TYPE_NAME)]
         public static ClassificationTypeDefinition XnlElementTypeName = null;
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(PropertyName)]
+        [Name(PROPERTY_NAME)]
         public static ClassificationTypeDefinition XnlPropertyName = null;
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(PropertyValue)]
+        [Name(PROPERTY_VALUE)]
         public static ClassificationTypeDefinition XnlPropertyValue = null;
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(PropertyValueDelimiter)]
+        [Name(PROPERTY_VALUE_DELIMITER)]
         public static ClassificationTypeDefinition XnlPropertyValueDelimiter = null;
     }
 }

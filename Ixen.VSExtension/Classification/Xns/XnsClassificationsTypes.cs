@@ -7,25 +7,25 @@ namespace Ixen.VSExtension.Classification.Xns
 {
     internal static class XnsClassificationsTypes
     {
-        public const string ClassName = nameof(XnsClassName);
-        public const string Comment = nameof(XnsComment);
-        public const string StyleName = nameof(XnsStyleName);
-        public const string StyleValue = nameof(XnsStyleValue);
+        public const string CLASS_NAME = nameof(XnsClassName);
+        public const string COMMENT = nameof(XnsComment);
+        public const string STYLE_NAME = nameof(XnsStyleName);
+        public const string STYLE_VALUE = nameof(XnsStyleValue);
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(ClassName)]
+        [Name(CLASS_NAME)]
         public static ClassificationTypeDefinition XnsClassName = null;
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(Comment)]
+        [Name(COMMENT)]
         public static ClassificationTypeDefinition XnsComment = null;
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(StyleName)]
+        [Name(STYLE_NAME)]
         public static ClassificationTypeDefinition XnsStyleName = null;
 
         [Export(typeof(ClassificationTypeDefinition))]
-        [Name(StyleValue)]
+        [Name(STYLE_VALUE)]
         public static ClassificationTypeDefinition XnsStyleValue = null;
     }
 }

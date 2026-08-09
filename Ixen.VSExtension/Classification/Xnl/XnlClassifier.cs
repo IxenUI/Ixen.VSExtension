@@ -22,13 +22,13 @@ namespace Ixen.VSExtension.Classification.Xnl
 
             _tokenTypes = new()
             {
-                { XnlTokenType.Comment, typeService.GetClassificationType(XnlClassificationsTypes.Comment) },
-                { XnlTokenType.ElementName, typeService.GetClassificationType(XnlClassificationsTypes.ElementName) },
-                { XnlTokenType.ElementTypeName, typeService.GetClassificationType(XnlClassificationsTypes.ElementTypeName) },
-                { XnlTokenType.PropertyName, typeService.GetClassificationType(XnlClassificationsTypes.PropertyName) },
-                { XnlTokenType.PropertyValue, typeService.GetClassificationType(XnlClassificationsTypes.PropertyValue) },
-                { XnlTokenType.PropertyValueBegin, typeService.GetClassificationType(XnlClassificationsTypes.PropertyValueDelimiter) },
-                { XnlTokenType.PropertyValueEnd, typeService.GetClassificationType(XnlClassificationsTypes.PropertyValueDelimiter) }
+                { XnlTokenType.Comment, typeService.GetClassificationType(XnlClassificationsTypes.COMMENT) },
+                { XnlTokenType.ElementName, typeService.GetClassificationType(XnlClassificationsTypes.ELEMENT_NAME) },
+                { XnlTokenType.ElementTypeName, typeService.GetClassificationType(XnlClassificationsTypes.ELEMENT_TYPE_NAME) },
+                { XnlTokenType.PropertyName, typeService.GetClassificationType(XnlClassificationsTypes.PROPERTY_NAME) },
+                { XnlTokenType.PropertyValue, typeService.GetClassificationType(XnlClassificationsTypes.PROPERTY_VALUE) },
+                { XnlTokenType.PropertyValueBegin, typeService.GetClassificationType(XnlClassificationsTypes.PROPERTY_VALUE_DELIMITER) },
+                { XnlTokenType.PropertyValueEnd, typeService.GetClassificationType(XnlClassificationsTypes.PROPERTY_VALUE_DELIMITER) }
             };
         }
 

@@ -9,7 +9,7 @@ using System.ComponentModel.Composition;
 namespace Ixen.VSExtension.Classification.Xns
 {
     [Export(typeof(ITaggerProvider))]
-    [ContentType(XnsInfos.ContentType)]
+    [ContentType(XnsInfos.CONTENT_TYPE)]
     [TagType(typeof(ClassificationTag))]
     internal sealed class XnsClassifierProvider : ITaggerProvider
     {

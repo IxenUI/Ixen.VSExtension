@@ -7,7 +7,7 @@ using System.ComponentModel.Composition;
 namespace Ixen.VSExtension.Tag.Xnl
 {
     [Export(typeof(ITaggerProvider))]
-    [ContentType(XnlInfos.ContentType)]
+    [ContentType(XnlInfos.CONTENT_TYPE)]
     [TagType(typeof(XnlTokenTag))]
     internal sealed class XnlTokenTagProvider : ITaggerProvider
     {

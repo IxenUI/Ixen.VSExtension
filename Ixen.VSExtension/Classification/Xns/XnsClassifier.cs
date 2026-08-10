@@ -49,6 +49,12 @@ namespace Ixen.VSExtension.Classification.Xns
             foreach (var tagSpan in _aggregator.GetTags(spans))
             {
                 var tagSpans = tagSpan.Span.GetSpans(spans[0].Snapshot);
+
+                if (tagSpans.Count == 0)
+                {
+                    continue;
+                }
+
                 type = tagSpan.Tag.Token.Type;
                 if (_tokenTypes.ContainsKey(type))
                 {

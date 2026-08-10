@@ -47,6 +47,12 @@ namespace Ixen.VSExtension.Tag.Xns
                 {
                     spanPosition = Math.Max(token.Index, startPosition);
                     spanLength = Math.Min(token.Content.Length, endPosition - spanPosition);
+
+                    if (spanLength <= 0)
+                    {
+                        continue;
+                    }
+
                     tokenSpan = new SnapshotSpan(span.Snapshot, new Span(spanPosition, spanLength));
 
                     if (tokenSpan.IntersectsWith(span))

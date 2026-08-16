@@ -46,6 +46,10 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Completion\Xnl\XnlCompletionSource.cs" />
+    <Compile Include="Completion\Xnl\XnlCompletionSourceProvider.cs" />
+    <Compile Include="Completion\Xns\XnsCompletionSource.cs" />
+    <Compile Include="Completion\Xns\XnsCompletionSourceProvider.cs" />
     <Compile Include="Classification\Xnl\Formats\XnlPropertyValueDelimiterFormatDefinition.cs" />
     <Compile Include="Classification\Xnl\Formats\XnlPropertyValueFormatDefinition.cs" />
     <Compile Include="Classification\Xnl\Formats\XnlPropertyNameFormatDefinition.cs" />

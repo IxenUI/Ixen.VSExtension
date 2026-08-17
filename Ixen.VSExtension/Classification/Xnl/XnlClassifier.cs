@@ -28,7 +28,10 @@ namespace Ixen.VSExtension.Classification.Xnl
                 { XnlTokenType.PropertyName, typeService.GetClassificationType(XnlClassificationsTypes.PROPERTY_NAME) },
                 { XnlTokenType.PropertyValue, typeService.GetClassificationType(XnlClassificationsTypes.PROPERTY_VALUE) },
                 { XnlTokenType.PropertyValueBegin, typeService.GetClassificationType(XnlClassificationsTypes.PROPERTY_VALUE_DELIMITER) },
-                { XnlTokenType.PropertyValueEnd, typeService.GetClassificationType(XnlClassificationsTypes.PROPERTY_VALUE_DELIMITER) }
+                { XnlTokenType.PropertyValueEnd, typeService.GetClassificationType(XnlClassificationsTypes.PROPERTY_VALUE_DELIMITER) },
+                { XnlTokenType.CodeRegionBegin, typeService.GetClassificationType(XnlClassificationsTypes.CODE_REGION) },
+                { XnlTokenType.CodeRegionEnd, typeService.GetClassificationType(XnlClassificationsTypes.CODE_REGION) },
+                { XnlTokenType.CodeStatement, typeService.GetClassificationType(XnlClassificationsTypes.CODE_REGION) }
             };
         }
 

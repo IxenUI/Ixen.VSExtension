@@ -13,6 +13,7 @@ namespace Ixen.VSExtension.Classification.Xnl
         public const string PROPERTY_NAME = nameof(XnlPropertyName);
         public const string PROPERTY_VALUE = nameof(XnlPropertyValue);
         public const string PROPERTY_VALUE_DELIMITER = nameof(XnlPropertyValueDelimiter);
+        public const string CODE_REGION = nameof(XnlCodeRegion);
 
         [Export(typeof(ClassificationTypeDefinition))]
         [Name(COMMENT)]
@@ -37,5 +38,9 @@ namespace Ixen.VSExtension.Classification.Xnl
         [Export(typeof(ClassificationTypeDefinition))]
         [Name(PROPERTY_VALUE_DELIMITER)]
         public static ClassificationTypeDefinition XnlPropertyValueDelimiter = null;
+
+        [Export(typeof(ClassificationTypeDefinition))]
+        [Name(CODE_REGION)]
+        public static ClassificationTypeDefinition XnlCodeRegion = null;
     }
 }

@@ -46,7 +46,8 @@ namespace Ixen.VSExtension.Tag.Xnl
                 foreach (var token in _source.GetTokens(startPosition, endPosition))
                 {
                     spanPosition = Math.Max(token.Index, startPosition);
-                    spanLength = Math.Min(token.Content.Length, endPosition - spanPosition);
+                    spanLength = Math.Min(token.Length - (spanPosition - token.Index),
+                        endPosition - spanPosition);
 
                     if (spanLength <= 0)
                     {

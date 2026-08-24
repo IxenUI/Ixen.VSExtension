@@ -1,4 +1,4 @@
-﻿using Ixen.Core.Language.Xns;
+using Ixen.Core.Language.Xns;
 using Ixen.VSExtension.Tag.Xns;
 using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Classification;
@@ -25,6 +25,11 @@ namespace Ixen.VSExtension.Classification.Xns
             _tokenTypes = new()
             {
                 { XnsTokenType.ClassName, typeService.GetClassificationType(XnsClassificationsTypes.CLASS_NAME) },
+                { XnsTokenType.MediaQuery, typeService.GetClassificationType(XnsClassificationsTypes.CLASS_NAME) },
+                { XnsTokenType.VariableName, typeService.GetClassificationType(XnsClassificationsTypes.STYLE_NAME) },
+                { XnsTokenType.MixinName, typeService.GetClassificationType(XnsClassificationsTypes.CLASS_NAME) },
+                { XnsTokenType.IncludeName, typeService.GetClassificationType(XnsClassificationsTypes.STYLE_NAME) },
+                { XnsTokenType.VariableValue, typeService.GetClassificationType(XnsClassificationsTypes.STYLE_VALUE) },
                 { XnsTokenType.Comment, typeService.GetClassificationType(XnsClassificationsTypes.COMMENT) },
                 { XnsTokenType.StyleName, typeService.GetClassificationType(XnsClassificationsTypes.STYLE_NAME) },
                 { XnsTokenType.StyleValue, typeService.GetClassificationType(XnsClassificationsTypes.STYLE_VALUE) }

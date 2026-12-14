@@ -126,7 +126,7 @@ namespace Ixen.VSExtension.Completion.Xnl
             return new Shadow { Source = source, Tree = tree, Semantic = semantic, WordStart = wordStart, Model = model };
         }
 
-        private static Func<string, string> Qualifier(INamedTypeSymbol model)
+        internal static Func<string, string> Qualifier(INamedTypeSymbol model)
         {
             if (model == null)
             {
@@ -216,7 +216,7 @@ namespace Ixen.VSExtension.Completion.Xnl
             return locals.Concat(members).Concat(types);
         }
 
-        private static string Global(ITypeSymbol type)
+        internal static string Global(ITypeSymbol type)
             => type.ToDisplayString(SymbolDisplayFormat.FullyQualifiedFormat);
     }
 }

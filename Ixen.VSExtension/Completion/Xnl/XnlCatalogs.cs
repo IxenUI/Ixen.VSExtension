@@ -2,7 +2,9 @@ using Ixen.Core.Language.Xnl;
 using Microsoft.CodeAnalysis;
 using Microsoft.VisualStudio.LanguageServices;
 using Microsoft.VisualStudio.Text;
+using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.ComponentModel.Composition;
 using System.IO;
 using System.Linq;
@@ -19,6 +21,8 @@ namespace Ixen.VSExtension.Completion.Xnl
             internal Compilation Compilation;
             internal IXnlTypeCatalog Catalog;
         }
+
+        private const string VIEW_EXTENSION = ".xnl";
 
         private readonly VisualStudioWorkspace _workspace;
         private readonly ConcurrentDictionary<ProjectId, Known> _known = new ConcurrentDictionary<ProjectId, Known>();
@@ -75,6 +79,28 @@ namespace Ixen.VSExtension.Completion.Xnl
 
             _known[id] = new Known { Compilation = compilation, Catalog = catalog };
             return catalog;
+        }
+
+        internal async Task<RoslynXnlCatalog> CompiledAsync(Project project, CancellationToken token)
+        {
+            Compilation compilation = await project.GetCompilationAsync(token).ConfigureAwait(false);
+
+            return compilation == null ? null : Remember(project.Id, compilation) as RoslynXnlCatalog;
+        }
+
+        internal static HashSet<string> ViewsOf(Project project)
+        {
+            var views = new HashSet<string>(StringComparer.Ordinal);
+
+            foreach (TextDocument document in project.AdditionalDocuments)
+            {
+                if (document.FilePath != null && document.FilePath.EndsWith(VIEW_EXTENSION, StringComparison.OrdinalIgnoreCase))
+                {
+                    views.Add(Path.GetFileNameWithoutExtension(document.FilePath));
+                }
+            }
+
+            return views;
         }
 
         internal VisualStudioWorkspace Workspace => _workspace;

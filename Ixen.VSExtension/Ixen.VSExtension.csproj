@@ -48,6 +48,12 @@
   <ItemGroup>
     <Compile Include="Completion\Xnl\RoslynXnlBindings.cs" />
     <Compile Include="Completion\Xnl\RoslynXnlCatalog.cs" />
+    <Compile Include="Completion\Xnl\RoslynXnlSymbols.cs" />
+    <Compile Include="Completion\Xnl\XnlRule.cs" />
+    <Compile Include="Completion\Xnl\XnlRules.cs" />
+    <Compile Include="Navigation\Xnl\XnlGoToDefinitionHandler.cs" />
+    <Compile Include="QuickInfo\Xnl\XnlQuickInfoSource.cs" />
+    <Compile Include="QuickInfo\Xnl\XnlQuickInfoSourceProvider.cs" />
     <Compile Include="Completion\Xnl\XnlCatalogs.cs" />
     <Compile Include="Completion\Xnl\XnlCompletionSource.cs" />
     <Compile Include="Completion\Xnl\XnlCompletionSourceProvider.cs" />

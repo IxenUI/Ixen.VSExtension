@@ -130,7 +130,9 @@ namespace Ixen.VSExtension.Completion.Xnl
         internal INamedTypeSymbol ModelOf(string viewName)
             => viewName != null && _models.Value.TryGetValue(viewName, out INamedTypeSymbol model) ? model : null;
 
-        internal ITypeSymbol EventArgsOf(string typeName, string xnlName)
+        internal INamedTypeSymbol TypeOf(string typeName) => Find(typeName);
+
+        internal ISymbol MemberOf(string typeName, string xnlName)
         {
             INamedTypeSymbol type = Find(typeName);
 
@@ -139,22 +141,30 @@ namespace Ixen.VSExtension.Completion.Xnl
                 return null;
             }
 
+            return (ISymbol)PropertyOf(type, xnlName) ?? EventOf(type, xnlName);
+        }
+
+        internal ITypeSymbol EventArgsOf(string typeName, string xnlName)
+        {
+            INamedTypeSymbol type = Find(typeName);
+            IEventSymbol handler = type == null || xnlName == null ? null : EventOf(type, xnlName);
+            IMethodSymbol invoke = (handler?.Type as INamedTypeSymbol)?.DelegateInvokeMethod;
+
+            return invoke != null && invoke.Parameters.Length == 2 ? invoke.Parameters[1].Type : null;
+        }
+
+        private static IEventSymbol EventOf(INamedTypeSymbol type, string xnlName)
+        {
             string aliased = XnlEvents.Resolve(xnlName, null);
 
             for (INamedTypeSymbol current = type; current != null; current = current.BaseType)
             {
                 foreach (IEventSymbol handler in current.GetMembers().OfType<IEventSymbol>())
                 {
-                    if (handler.IsStatic || handler.DeclaredAccessibility != Accessibility.Public)
+                    if (!handler.IsStatic && handler.DeclaredAccessibility == Accessibility.Public
+                        && (handler.Name == aliased || XnlTypes.ToXnlName(handler.Name) == xnlName))
                     {
-                        continue;
-                    }
-
-                    if (handler.Name == aliased || XnlTypes.ToXnlName(handler.Name) == xnlName)
-                    {
-                        IMethodSymbol invoke = (handler.Type as INamedTypeSymbol)?.DelegateInvokeMethod;
-
-                        return invoke != null && invoke.Parameters.Length == 2 ? invoke.Parameters[1].Type : null;
+                        return handler;
                     }
                 }
             }

@@ -17,7 +17,62 @@ namespace Ixen.VSExtension.Completion.Xnl
 
         private static readonly string[] KEYWORDS = { "false", "new", "null", "true" };
 
+        private sealed class Shadow
+        {
+            internal string Source;
+            internal SyntaxTree Tree;
+            internal SemanticModel Semantic;
+            internal int WordStart;
+            internal INamedTypeSymbol Model;
+        }
+
+        internal static ISymbol SymbolAt(RoslynXnlCatalog catalog, string viewName, XnlCompletionContext located)
+        {
+            Shadow shadow = Build(catalog, viewName, located, true);
+            SyntaxToken token = shadow.Tree.GetRoot().FindToken(shadow.WordStart);
+
+            if (!token.IsKind(SyntaxKind.IdentifierToken) || token.Parent == null)
+            {
+                return null;
+            }
+
+            SymbolInfo info = shadow.Semantic.GetSymbolInfo(token.Parent);
+
+            return info.Symbol ?? info.CandidateSymbols.FirstOrDefault();
+        }
+
         internal static IReadOnlyList<string> Complete(RoslynXnlCatalog catalog, string viewName, XnlCompletionContext located)
+        {
+            Shadow shadow = Build(catalog, viewName, located, false);
+            string source = shadow.Source;
+            SemanticModel semantic = shadow.Semantic;
+            int wordStart = shadow.WordStart;
+            INamedTypeSymbol model = shadow.Model;
+
+            int dot = wordStart - 1;
+
+            while (dot >= 0 && char.IsWhiteSpace(source[dot]))
+            {
+                dot--;
+            }
+
+            IEnumerable<ISymbol> symbols = dot >= 0 && source[dot] == '.'
+                ? MembersAfter(semantic, shadow.Tree.GetRoot().FindToken(dot), wordStart)
+                : InScope(semantic, wordStart, model);
+
+            IEnumerable<string> names = symbols
+                .Where(s => s.CanBeReferencedByName && s.Name != SHADOW_CLASS)
+                .Select(s => s.Name);
+
+            if (dot < 0 || source[dot] != '.')
+            {
+                names = names.Concat(KEYWORDS);
+            }
+
+            return names.Distinct(StringComparer.Ordinal).OrderBy(n => n, StringComparer.Ordinal).ToArray();
+        }
+
+        private static Shadow Build(RoslynXnlCatalog catalog, string viewName, XnlCompletionContext located, bool qualifyWord)
         {
             Compilation compilation = catalog.Compilation;
             INamedTypeSymbol model = catalog.ModelOf(viewName);
@@ -55,38 +110,20 @@ namespace Ixen.VSExtension.Completion.Xnl
                 }
             }
 
-            sb.Append("_ = ").Append(XnlExpressions.Qualify(before, qualifier));
+            sb.Append("_ = ").Append(qualifyWord
+                ? XnlExpressions.Qualify(before + typed, qualifier)
+                : XnlExpressions.Qualify(before, qualifier) + typed);
 
-            int wordStart = sb.Length;
+            int wordStart = sb.Length - typed.Length;
 
-            sb.Append(typed).Append(";\n").Append('}', blocks + 3).Append('\n');
+            sb.Append(";\n").Append('}', blocks + 3).Append('\n');
 
             string source = sb.ToString();
             var options = compilation.SyntaxTrees.FirstOrDefault()?.Options as CSharpParseOptions ?? CSharpParseOptions.Default;
             SyntaxTree tree = CSharpSyntaxTree.ParseText(source, options);
             SemanticModel semantic = compilation.AddSyntaxTrees(tree).GetSemanticModel(tree);
 
-            int dot = wordStart - 1;
-
-            while (dot >= 0 && char.IsWhiteSpace(source[dot]))
-            {
-                dot--;
-            }
-
-            IEnumerable<ISymbol> symbols = dot >= 0 && source[dot] == '.'
-                ? MembersAfter(semantic, tree.GetRoot().FindToken(dot), wordStart)
-                : InScope(semantic, wordStart, model);
-
-            IEnumerable<string> names = symbols
-                .Where(s => s.CanBeReferencedByName && s.Name != SHADOW_CLASS)
-                .Select(s => s.Name);
-
-            if (dot < 0 || source[dot] != '.')
-            {
-                names = names.Concat(KEYWORDS);
-            }
-
-            return names.Distinct(StringComparer.Ordinal).OrderBy(n => n, StringComparer.Ordinal).ToArray();
+            return new Shadow { Source = source, Tree = tree, Semantic = semantic, WordStart = wordStart, Model = model };
         }
 
         private static Func<string, string> Qualifier(INamedTypeSymbol model)

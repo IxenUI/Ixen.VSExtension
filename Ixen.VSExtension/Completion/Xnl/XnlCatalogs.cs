@@ -77,6 +77,10 @@ namespace Ixen.VSExtension.Completion.Xnl
             return catalog;
         }
 
+        internal VisualStudioWorkspace Workspace => _workspace;
+
+        internal Project ProjectFor(ITextBuffer buffer) => ProjectOf(buffer);
+
         internal static string ViewNameOf(ITextBuffer buffer)
             => buffer.Properties.TryGetProperty(typeof(ITextDocument), out ITextDocument document)
                 && !string.IsNullOrEmpty(document.FilePath)

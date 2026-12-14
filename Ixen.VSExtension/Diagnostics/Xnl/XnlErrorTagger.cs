@@ -13,8 +13,8 @@ namespace Ixen.VSExtension.Diagnostics.Xnl
     {
         private readonly XnlCatalogs _catalogs;
 
-        internal XnlErrorTagger(ITextView view, ITextBuffer buffer, XnlCatalogs catalogs)
-            : base(view, buffer)
+        internal XnlErrorTagger(ITextView view, ITextBuffer buffer, XnlCatalogs catalogs, IxenErrorList errorList)
+            : base(view, buffer, errorList)
         {
             _catalogs = catalogs;
             _catalogs.Workspace.WorkspaceChanged += OnWorkspaceChanged;

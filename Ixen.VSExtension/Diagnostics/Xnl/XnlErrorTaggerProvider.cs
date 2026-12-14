@@ -14,11 +14,13 @@ namespace Ixen.VSExtension.Diagnostics.Xnl
     internal sealed class XnlErrorTaggerProvider : IViewTaggerProvider
     {
         private readonly XnlCatalogs _catalogs;
+        private readonly IxenErrorList _errorList;
 
         [ImportingConstructor]
-        public XnlErrorTaggerProvider(XnlCatalogs catalogs)
+        public XnlErrorTaggerProvider(XnlCatalogs catalogs, IxenErrorList errorList)
         {
             _catalogs = catalogs;
+            _errorList = errorList;
         }
 
         public ITagger<T> CreateTagger<T>(ITextView textView, ITextBuffer buffer) where T : ITag
@@ -28,7 +30,7 @@ namespace Ixen.VSExtension.Diagnostics.Xnl
                 return null;
             }
 
-            return textView.Properties.GetOrCreateSingletonProperty(() => new XnlErrorTagger(textView, buffer, _catalogs)) as ITagger<T>;
+            return textView.Properties.GetOrCreateSingletonProperty(() => new XnlErrorTagger(textView, buffer, _catalogs, _errorList)) as ITagger<T>;
         }
     }
 }

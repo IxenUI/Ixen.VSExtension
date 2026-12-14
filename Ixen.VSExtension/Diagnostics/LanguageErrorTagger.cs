@@ -23,16 +23,20 @@ namespace Ixen.VSExtension.Diagnostics
         }
 
         private readonly ITextView _view;
+        private readonly IxenErrorList _errorList;
+        private readonly string _path;
         private readonly object _gate = new object();
         private CancellationTokenSource _pending;
         private Result _result;
 
         public event EventHandler<SnapshotSpanEventArgs> TagsChanged;
 
-        protected LanguageErrorTagger(ITextView view, ITextBuffer buffer)
+        protected LanguageErrorTagger(ITextView view, ITextBuffer buffer, IxenErrorList errorList)
         {
             _view = view;
+            _errorList = errorList;
             Buffer = buffer;
+            _path = buffer.Properties.TryGetProperty(typeof(ITextDocument), out ITextDocument document) ? document.FilePath : null;
 
             Buffer.Changed += OnBufferChanged;
             _view.Closed += OnViewClosed;
@@ -111,6 +115,11 @@ namespace Ixen.VSExtension.Diagnostics
                 _pending?.Cancel();
                 _pending = null;
             }
+
+            if (_errorList != null)
+            {
+                _ = _errorList.ClearAsync(_path);
+            }
         }
 
         private async Task RefreshAsync(int delay, CancellationToken token)
@@ -131,6 +140,11 @@ namespace Ixen.VSExtension.Diagnostics
 
                 ITextSnapshot current = Buffer.CurrentSnapshot;
                 TagsChanged?.Invoke(this, new SnapshotSpanEventArgs(new SnapshotSpan(current, 0, current.Length)));
+
+                if (_errorList != null)
+                {
+                    await _errorList.PublishAsync(_path, snapshot, errors).ConfigureAwait(false);
+                }
             }
             catch (OperationCanceledException)
             {

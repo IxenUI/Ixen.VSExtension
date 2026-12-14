@@ -1,4 +1,5 @@
 using Ixen.Core.Language.Xns;
+using Ixen.VSExtension.Diagnostics;
 using Microsoft.VisualStudio.Text;
 using Microsoft.VisualStudio.Text.Editor;
 using Microsoft.VisualStudio.Text.Tagging;
@@ -12,6 +13,14 @@ namespace Ixen.VSExtension.Diagnostics.Xns
     [TagType(typeof(IErrorTag))]
     internal sealed class XnsErrorTaggerProvider : IViewTaggerProvider
     {
+        private readonly IxenErrorList _errorList;
+
+        [ImportingConstructor]
+        public XnsErrorTaggerProvider(IxenErrorList errorList)
+        {
+            _errorList = errorList;
+        }
+
         public ITagger<T> CreateTagger<T>(ITextView textView, ITextBuffer buffer) where T : ITag
         {
             if (textView.TextBuffer != buffer)
@@ -19,7 +28,7 @@ namespace Ixen.VSExtension.Diagnostics.Xns
                 return null;
             }
 
-            return textView.Properties.GetOrCreateSingletonProperty(() => new XnsErrorTagger(textView, buffer)) as ITagger<T>;
+            return textView.Properties.GetOrCreateSingletonProperty(() => new XnsErrorTagger(textView, buffer, _errorList)) as ITagger<T>;
         }
     }
 }

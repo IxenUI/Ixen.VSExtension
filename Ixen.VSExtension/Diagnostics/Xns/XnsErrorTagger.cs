@@ -10,8 +10,8 @@ namespace Ixen.VSExtension.Diagnostics.Xns
 {
     internal sealed class XnsErrorTagger : LanguageErrorTagger
     {
-        internal XnsErrorTagger(ITextView view, ITextBuffer buffer)
-            : base(view, buffer)
+        internal XnsErrorTagger(ITextView view, ITextBuffer buffer, IxenErrorList errorList)
+            : base(view, buffer, errorList)
         {
             Schedule(0);
         }

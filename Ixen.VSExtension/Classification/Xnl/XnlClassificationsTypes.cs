@@ -14,6 +14,17 @@ namespace Ixen.VSExtension.Classification.Xnl
         public const string PROPERTY_VALUE = nameof(XnlPropertyValue);
         public const string PROPERTY_VALUE_DELIMITER = nameof(XnlPropertyValueDelimiter);
         public const string CODE_REGION = nameof(XnlCodeRegion);
+        public const string BINDING_DELIMITER = nameof(XnlBindingDelimiter);
+
+        public const string STANDARD_STRING = "string";
+        public const string STANDARD_KEYWORD = "keyword";
+        public const string STANDARD_NUMBER = "number";
+        public const string STANDARD_IDENTIFIER = "identifier";
+        public const string ROSLYN_METHOD = "method name";
+
+        [Export(typeof(ClassificationTypeDefinition))]
+        [Name(BINDING_DELIMITER)]
+        public static ClassificationTypeDefinition XnlBindingDelimiter = null;
 
         [Export(typeof(ClassificationTypeDefinition))]
         [Name(COMMENT)]

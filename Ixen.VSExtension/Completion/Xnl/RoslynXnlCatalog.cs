@@ -215,7 +215,7 @@ namespace Ixen.VSExtension.Completion.Xnl
             return models;
         }
 
-        private static string ViewNameOf(INamedTypeSymbol component)
+        internal static string ViewNameOf(INamedTypeSymbol component)
         {
             for (INamedTypeSymbol current = component; current != null; current = current.BaseType)
             {

@@ -62,7 +62,14 @@
     <Compile Include="Diagnostics\Xnl\XnlSuggestedActionsSourceProvider.cs" />
     <Compile Include="Diagnostics\Xnl\XnlErrorTagger.cs" />
     <Compile Include="Diagnostics\Xnl\XnlErrorTaggerProvider.cs" />
+    <Compile Include="Navigation\CSharp\OpenViewAction.cs" />
+    <Compile Include="Navigation\CSharp\OpenViewActionsSource.cs" />
+    <Compile Include="Navigation\CSharp\OpenViewActionsSourceProvider.cs" />
+    <Compile Include="Navigation\DocumentOpener.cs" />
     <Compile Include="Navigation\Xnl\XnlGoToDefinitionHandler.cs" />
+    <Compile Include="Navigation\Xns\XnsGoToDefinitionHandler.cs" />
+    <Compile Include="QuickInfo\Xns\XnsQuickInfoSource.cs" />
+    <Compile Include="QuickInfo\Xns\XnsQuickInfoSourceProvider.cs" />
     <Compile Include="SignatureHelp\Xnl\XnlParameter.cs" />
     <Compile Include="SignatureHelp\Xnl\XnlSignature.cs" />
     <Compile Include="SignatureHelp\Xnl\XnlSignatureHelpCommandHandler.cs" />

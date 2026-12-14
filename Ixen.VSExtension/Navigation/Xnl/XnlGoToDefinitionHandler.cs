@@ -126,22 +126,7 @@ namespace Ixen.VSExtension.Navigation.Xnl
                 return false;
             }
 
-            XnlRule rule = rules[0];
-
-            await ThreadHelper.JoinableTaskFactory.SwitchToMainThreadAsync(token);
-
-            VsShellUtilities.OpenDocument(ServiceProvider.GlobalProvider, rule.Path, VSConstants.LOGVIEWID.TextView_guid,
-                out IVsUIHierarchy _, out uint _, out IVsWindowFrame frame, out IVsTextView textView);
-
-            if (textView == null)
-            {
-                return false;
-            }
-
-            textView.SetCaretPos(rule.Line, rule.Column);
-            textView.CenterLines(rule.Line, 1);
-            frame?.Show();
-            return true;
+            return await DocumentOpener.OpenAsync(rules[0].Path, rules[0].Line, rules[0].Column, token);
         }
     }
 }

@@ -14,9 +14,47 @@ namespace Ixen.VSExtension.Completion.Xnl
     internal static class XnlRules
     {
         private const string SHEET_EXTENSION = ".xns";
+        private const string VIEW_EXTENSION = ".xnl";
 
         private static readonly ConditionalWeakTable<SourceText, ClassesSet> _compiled
             = new ConditionalWeakTable<SourceText, ClassesSet>();
+
+        internal static async Task<IReadOnlyList<XnlRule>> UsagesAsync(Solution solution, XnlLocation selector, CancellationToken token)
+        {
+            var usages = new List<XnlRule>();
+            var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+            foreach (Project project in solution.Projects)
+            {
+                foreach (TextDocument document in project.AdditionalDocuments)
+                {
+                    if (document.FilePath == null
+                        || !document.FilePath.EndsWith(VIEW_EXTENSION, StringComparison.OrdinalIgnoreCase)
+                        || !seen.Add(document.FilePath))
+                    {
+                        continue;
+                    }
+
+                    SourceText text = await document.GetTextAsync(token).ConfigureAwait(false);
+
+                    foreach (XnlLocation usage in XnlUsages.In(text.ToString(), selector))
+                    {
+                        LinePosition position = text.Lines.GetLinePosition(usage.SpanStart);
+
+                        usages.Add(new XnlRule
+                        {
+                            Path = document.FilePath,
+                            Index = usage.SpanStart,
+                            Line = position.Line,
+                            Column = position.Character,
+                            Selector = text.Lines[position.Line].ToString().Trim()
+                        });
+                    }
+                }
+            }
+
+            return usages;
+        }
 
         internal static async Task<IReadOnlyList<string>> ClassNamesAsync(Solution solution, CancellationToken token)
         {

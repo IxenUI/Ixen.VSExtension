@@ -56,6 +56,10 @@
     <Compile Include="Diagnostics\Xns\XnsErrorTagger.cs" />
     <Compile Include="Diagnostics\Xns\XnsErrorTaggerProvider.cs" />
     <Compile Include="Diagnostics\Xnl\RoslynXnlDiagnostics.cs" />
+    <Compile Include="Diagnostics\Xnl\RoslynXnlFixes.cs" />
+    <Compile Include="Diagnostics\Xnl\XnlReplaceAction.cs" />
+    <Compile Include="Diagnostics\Xnl\XnlSuggestedActionsSource.cs" />
+    <Compile Include="Diagnostics\Xnl\XnlSuggestedActionsSourceProvider.cs" />
     <Compile Include="Diagnostics\Xnl\XnlErrorTagger.cs" />
     <Compile Include="Diagnostics\Xnl\XnlErrorTaggerProvider.cs" />
     <Compile Include="Navigation\Xnl\XnlGoToDefinitionHandler.cs" />

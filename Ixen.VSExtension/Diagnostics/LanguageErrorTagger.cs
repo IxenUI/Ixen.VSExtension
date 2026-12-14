@@ -16,11 +16,13 @@ namespace Ixen.VSExtension.Diagnostics
 
         private const string COMPILER_PREFIX = "CS";
 
-        private sealed class Result
+        internal sealed class Result
         {
             internal ITextSnapshot Snapshot;
             internal IReadOnlyList<LanguageError> Errors;
         }
+
+        internal Result Current => _result;
 
         private readonly ITextView _view;
         private readonly IxenErrorList _errorList;

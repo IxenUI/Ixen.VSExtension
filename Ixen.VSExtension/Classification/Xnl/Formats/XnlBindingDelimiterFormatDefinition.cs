@@ -15,7 +15,7 @@ namespace Ixen.VSExtension.Classification.Xnl.Formats
         public XnlBindingDelimiterFormatDefinition()
         {
             DisplayName = "Element binding delimiter";
-            ForegroundColor = Color.FromRgb(0xB0, 0x5C, 0xC8);
+            ForegroundColor = Color.FromRgb(0x0F, 0xAD, 0xCE);
             IsBold = true;
         }
     }

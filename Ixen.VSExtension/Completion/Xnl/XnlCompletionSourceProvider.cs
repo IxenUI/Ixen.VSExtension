@@ -11,7 +11,13 @@ namespace Ixen.VSExtension.Completion.Xnl
     [ContentType(XnlInfos.CONTENT_TYPE)]
     internal sealed class XnlCompletionSourceProvider : IAsyncCompletionSourceProvider
     {
-        private readonly XnlCompletionSource _source = new XnlCompletionSource();
+        private readonly XnlCompletionSource _source;
+
+        [ImportingConstructor]
+        public XnlCompletionSourceProvider(XnlCatalogs catalogs)
+        {
+            _source = new XnlCompletionSource(catalogs);
+        }
 
         public IAsyncCompletionSource GetOrCreate(ITextView textView) => _source;
     }

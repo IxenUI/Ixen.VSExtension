@@ -46,6 +46,8 @@
     <WarningLevel>4</WarningLevel>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="Completion\Xnl\RoslynXnlCatalog.cs" />
+    <Compile Include="Completion\Xnl\XnlCatalogs.cs" />
     <Compile Include="Completion\Xnl\XnlCompletionSource.cs" />
     <Compile Include="Completion\Xnl\XnlCompletionSourceProvider.cs" />
     <Compile Include="Completion\Xns\XnsCompletionSource.cs" />
@@ -98,6 +100,8 @@
   <ItemGroup>
     <PackageReference Include="Microsoft.VisualStudio.SDK" Version="17.0.32112.339" ExcludeAssets="runtime" />
     <PackageReference Include="Microsoft.VSSDK.BuildTools" Version="17.5.4072" />
+    <PackageReference Include="Microsoft.VisualStudio.LanguageServices" Version="4.0.1" ExcludeAssets="runtime" PrivateAssets="all" />
+    <PackageReference Include="Nerdbank.Streams" Version="2.7.74" ExcludeAssets="runtime" PrivateAssets="all" />
     <PackageReference Include="System.ComponentModel.Composition">
       <Version>7.0.0</Version>
     </PackageReference>

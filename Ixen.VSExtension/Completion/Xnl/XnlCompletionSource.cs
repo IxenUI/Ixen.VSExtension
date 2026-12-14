@@ -10,6 +10,13 @@ namespace Ixen.VSExtension.Completion.Xnl
 {
     internal sealed class XnlCompletionSource : IAsyncCompletionSource
     {
+        private readonly XnlCatalogs _catalogs;
+
+        internal XnlCompletionSource(XnlCatalogs catalogs)
+        {
+            _catalogs = catalogs;
+        }
+
         public CompletionStartData InitializeCompletion(CompletionTrigger trigger, SnapshotPoint triggerLocation, CancellationToken token)
         {
             if (!Triggers(trigger))
@@ -18,7 +25,7 @@ namespace Ixen.VSExtension.Completion.Xnl
             }
 
             ITextSnapshot snapshot = triggerLocation.Snapshot;
-            XnlCompletionContext context = XnlCompletions.At(snapshot.GetText(), triggerLocation.Position);
+            XnlCompletionContext context = XnlCompletions.Locate(snapshot.GetText(), triggerLocation.Position);
 
             if (context.Kind == XnlCompletionKind.None)
             {
@@ -29,9 +36,17 @@ namespace Ixen.VSExtension.Completion.Xnl
                 new SnapshotSpan(snapshot, new Span(context.SpanStart, context.SpanLength)));
         }
 
-        public Task<CompletionContext> GetCompletionContextAsync(IAsyncCompletionSession session, CompletionTrigger trigger, SnapshotPoint triggerLocation, SnapshotSpan applicableToSpan, CancellationToken token)
+        public async Task<CompletionContext> GetCompletionContextAsync(IAsyncCompletionSession session, CompletionTrigger trigger, SnapshotPoint triggerLocation, SnapshotSpan applicableToSpan, CancellationToken token)
         {
-            XnlCompletionContext context = XnlCompletions.At(triggerLocation.Snapshot.GetText(), triggerLocation.Position);
+            XnlCompletionContext located = XnlCompletions.Locate(triggerLocation.Snapshot.GetText(), triggerLocation.Position);
+
+            if (located.Kind == XnlCompletionKind.None)
+            {
+                return CompletionContext.Empty;
+            }
+
+            IXnlTypeCatalog catalog = await _catalogs.ForAsync(triggerLocation.Snapshot.TextBuffer, token).ConfigureAwait(false);
+            XnlCompletionContext context = XnlCompletions.Fill(located, catalog);
             var items = ImmutableArray.CreateBuilder<CompletionItem>();
 
             foreach (string item in context.Items)
@@ -39,7 +54,7 @@ namespace Ixen.VSExtension.Completion.Xnl
                 items.Add(new CompletionItem(item, this));
             }
 
-            return Task.FromResult(new CompletionContext(items.ToImmutable()));
+            return new CompletionContext(items.ToImmutable());
         }
 
         public Task<object> GetDescriptionAsync(IAsyncCompletionSession session, CompletionItem item, CancellationToken token)

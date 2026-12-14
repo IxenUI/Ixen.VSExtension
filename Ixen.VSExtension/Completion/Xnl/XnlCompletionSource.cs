@@ -56,6 +56,10 @@ namespace Ixen.VSExtension.Completion.Xnl
                     ? RoslynXnlBindings.Complete(project, XnlCatalogs.ViewNameOf(buffer), located)
                     : new string[0];
             }
+            else if (located.Kind == XnlCompletionKind.PropertyValue && located.PropertyName == XnlTypes.CLASS_PROPERTY)
+            {
+                found = await XnlRules.ClassNamesAsync(_catalogs.Workspace.CurrentSolution, token).ConfigureAwait(false);
+            }
             else
             {
                 found = XnlCompletions.Fill(located, catalog).Items;

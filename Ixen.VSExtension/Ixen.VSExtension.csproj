@@ -51,6 +51,9 @@
     <Compile Include="Completion\Xnl\RoslynXnlSymbols.cs" />
     <Compile Include="Completion\Xnl\XnlRule.cs" />
     <Compile Include="Completion\Xnl\XnlRules.cs" />
+    <Compile Include="Diagnostics\LanguageErrorTagger.cs" />
+    <Compile Include="Diagnostics\Xns\XnsErrorTagger.cs" />
+    <Compile Include="Diagnostics\Xns\XnsErrorTaggerProvider.cs" />
     <Compile Include="Diagnostics\Xnl\RoslynXnlDiagnostics.cs" />
     <Compile Include="Diagnostics\Xnl\XnlErrorTagger.cs" />
     <Compile Include="Diagnostics\Xnl\XnlErrorTaggerProvider.cs" />

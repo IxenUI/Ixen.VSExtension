@@ -4,6 +4,7 @@ using Microsoft.VisualStudio.LanguageServices;
 using Microsoft.VisualStudio.Text;
 using System.Collections.Concurrent;
 using System.ComponentModel.Composition;
+using System.IO;
 using System.Linq;
 using System.Threading;
 using System.Threading.Tasks;
@@ -75,6 +76,12 @@ namespace Ixen.VSExtension.Completion.Xnl
             _known[id] = new Known { Compilation = compilation, Catalog = catalog };
             return catalog;
         }
+
+        internal static string ViewNameOf(ITextBuffer buffer)
+            => buffer.Properties.TryGetProperty(typeof(ITextDocument), out ITextDocument document)
+                && !string.IsNullOrEmpty(document.FilePath)
+                ? Path.GetFileNameWithoutExtension(document.FilePath)
+                : null;
 
         private Project ProjectOf(ITextBuffer buffer)
         {

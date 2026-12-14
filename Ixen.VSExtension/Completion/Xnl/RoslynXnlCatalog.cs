@@ -11,6 +11,7 @@ namespace Ixen.VSExtension.Completion.Xnl
         private const string CORE_ASSEMBLY = "Ixen.Core";
         private const string VISUAL_ELEMENT_METADATA_NAME = "Ixen.Core.Visual.VisualElement";
         private const string COMPONENT_METADATA_NAME = "Ixen.Core.Components.Component";
+        private const string COMPONENT_TYPE_NAME = "Component";
 
         private static readonly string[] PREFERRED_NAMESPACES =
         {
@@ -22,6 +23,7 @@ namespace Ixen.VSExtension.Completion.Xnl
         private readonly INamedTypeSymbol _component;
         private readonly Lazy<Dictionary<string, INamedTypeSymbol>> _types;
         private readonly Lazy<string[]> _names;
+        private readonly Lazy<Dictionary<string, INamedTypeSymbol>> _models;
 
         private RoslynXnlCatalog(Compilation compilation, INamedTypeSymbol visualElement, INamedTypeSymbol component)
         {
@@ -30,6 +32,7 @@ namespace Ixen.VSExtension.Completion.Xnl
             _component = component;
             _types = new Lazy<Dictionary<string, INamedTypeSymbol>>(Collect);
             _names = new Lazy<string[]>(() => _types.Value.Keys.OrderBy(n => n, StringComparer.Ordinal).ToArray());
+            _models = new Lazy<Dictionary<string, INamedTypeSymbol>>(CollectModels);
         }
 
         internal static RoslynXnlCatalog For(Compilation compilation)
@@ -120,6 +123,99 @@ namespace Ixen.VSExtension.Completion.Xnl
                 .Where(f => f.HasConstantValue)
                 .Select(f => f.Name)
                 .ToArray();
+        }
+
+        internal Compilation Compilation => _compilation;
+
+        internal INamedTypeSymbol ModelOf(string viewName)
+            => viewName != null && _models.Value.TryGetValue(viewName, out INamedTypeSymbol model) ? model : null;
+
+        internal ITypeSymbol EventArgsOf(string typeName, string xnlName)
+        {
+            INamedTypeSymbol type = Find(typeName);
+
+            if (type == null || xnlName == null)
+            {
+                return null;
+            }
+
+            string aliased = XnlEvents.Resolve(xnlName, null);
+
+            for (INamedTypeSymbol current = type; current != null; current = current.BaseType)
+            {
+                foreach (IEventSymbol handler in current.GetMembers().OfType<IEventSymbol>())
+                {
+                    if (handler.IsStatic || handler.DeclaredAccessibility != Accessibility.Public)
+                    {
+                        continue;
+                    }
+
+                    if (handler.Name == aliased || XnlTypes.ToXnlName(handler.Name) == xnlName)
+                    {
+                        IMethodSymbol invoke = (handler.Type as INamedTypeSymbol)?.DelegateInvokeMethod;
+
+                        return invoke != null && invoke.Parameters.Length == 2 ? invoke.Parameters[1].Type : null;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        private Dictionary<string, INamedTypeSymbol> CollectModels()
+        {
+            var byView = new Dictionary<string, List<INamedTypeSymbol>>(StringComparer.Ordinal);
+
+            if (_component == null)
+            {
+                return new Dictionary<string, INamedTypeSymbol>();
+            }
+
+            foreach (INamedTypeSymbol type in _compilation.GetSymbolsWithName(_ => true, SymbolFilter.Type).OfType<INamedTypeSymbol>())
+            {
+                string view = DerivesFrom(type, _component) ? ViewNameOf(type) : null;
+
+                if (view == null)
+                {
+                    continue;
+                }
+
+                if (!byView.TryGetValue(view, out List<INamedTypeSymbol> list))
+                {
+                    byView[view] = list = new List<INamedTypeSymbol>();
+                }
+
+                list.Add(type);
+            }
+
+            var models = new Dictionary<string, INamedTypeSymbol>(StringComparer.Ordinal);
+
+            foreach (KeyValuePair<string, List<INamedTypeSymbol>> entry in byView)
+            {
+                List<INamedTypeSymbol> candidates = entry.Value
+                    .Where(c => !entry.Value.Any(other => !SymbolEqualityComparer.Default.Equals(other, c) && DerivesFrom(c, other)))
+                    .ToList();
+
+                if (candidates.Count == 1)
+                {
+                    models[entry.Key] = candidates[0];
+                }
+            }
+
+            return models;
+        }
+
+        private static string ViewNameOf(INamedTypeSymbol component)
+        {
+            for (INamedTypeSymbol current = component; current != null; current = current.BaseType)
+            {
+                if (current.IsGenericType && current.Name == COMPONENT_TYPE_NAME && current.TypeArguments.Length == 1)
+                {
+                    return current.TypeArguments[0].Name;
+                }
+            }
+
+            return null;
         }
 
         private INamedTypeSymbol Find(string typeName)

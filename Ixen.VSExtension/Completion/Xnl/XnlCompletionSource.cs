@@ -2,6 +2,7 @@ using Ixen.Core.Language.Xnl;
 using Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion;
 using Microsoft.VisualStudio.Language.Intellisense.AsyncCompletion.Data;
 using Microsoft.VisualStudio.Text;
+using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Threading;
 using System.Threading.Tasks;
@@ -45,11 +46,24 @@ namespace Ixen.VSExtension.Completion.Xnl
                 return CompletionContext.Empty;
             }
 
-            IXnlTypeCatalog catalog = await _catalogs.ForAsync(triggerLocation.Snapshot.TextBuffer, token).ConfigureAwait(false);
-            XnlCompletionContext context = XnlCompletions.Fill(located, catalog);
+            ITextBuffer buffer = triggerLocation.Snapshot.TextBuffer;
+            IXnlTypeCatalog catalog = await _catalogs.ForAsync(buffer, token).ConfigureAwait(false);
+            IReadOnlyList<string> found;
+
+            if (located.Kind == XnlCompletionKind.Binding)
+            {
+                found = catalog is RoslynXnlCatalog project
+                    ? RoslynXnlBindings.Complete(project, XnlCatalogs.ViewNameOf(buffer), located)
+                    : new string[0];
+            }
+            else
+            {
+                found = XnlCompletions.Fill(located, catalog).Items;
+            }
+
             var items = ImmutableArray.CreateBuilder<CompletionItem>();
 
-            foreach (string item in context.Items)
+            foreach (string item in found)
             {
                 items.Add(new CompletionItem(item, this));
             }
@@ -71,8 +85,9 @@ namespace Ixen.VSExtension.Completion.Xnl
                     return true;
 
                 case CompletionTriggerReason.Insertion:
-                    return char.IsLetter(trigger.Character) || trigger.Character == '-'
-                        || trigger.Character == '<' || trigger.Character == '"';
+                    return char.IsLetter(trigger.Character) || trigger.Character == '-' || trigger.Character == '_'
+                        || trigger.Character == '<' || trigger.Character == '"' || trigger.Character == '.'
+                        || trigger.Character == '{' || trigger.Character == '[';
 
                 default:
                     return false;

@@ -81,7 +81,7 @@ namespace Ixen.VSExtension.Completion.Xnl
             return sb.ToString();
         }
 
-        private static string Summary(string xml)
+        internal static string Summary(string xml)
         {
             if (string.IsNullOrEmpty(xml))
             {

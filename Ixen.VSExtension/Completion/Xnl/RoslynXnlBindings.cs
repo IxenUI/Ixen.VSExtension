@@ -41,6 +41,29 @@ namespace Ixen.VSExtension.Completion.Xnl
             return info.Symbol ?? info.CandidateSymbols.FirstOrDefault();
         }
 
+        internal static IReadOnlyList<IMethodSymbol> MethodsOf(RoslynXnlCatalog catalog, string viewName,
+            XnlCompletionContext located, XnlCall call)
+        {
+            var target = new XnlCompletionContext(XnlCompletionKind.Binding, located.TypeName, located.PropertyName,
+                0, call.Name.Length, null, located.Expression.Substring(0, call.NameEnd), located.TwoWay, located.Scopes);
+            Shadow shadow = Build(catalog, viewName, target, true);
+            SyntaxToken token = shadow.Tree.GetRoot().FindToken(shadow.WordStart);
+
+            if (!token.IsKind(SyntaxKind.IdentifierToken) || token.Parent == null)
+            {
+                return new IMethodSymbol[0];
+            }
+
+            SyntaxNode node = token.Parent;
+
+            if (node.Parent is MemberAccessExpressionSyntax access && access.Name == node)
+            {
+                node = access;
+            }
+
+            return shadow.Semantic.GetMemberGroup(node).OfType<IMethodSymbol>().ToArray();
+        }
+
         internal static IReadOnlyList<string> Complete(RoslynXnlCatalog catalog, string viewName, XnlCompletionContext located)
         {
             Shadow shadow = Build(catalog, viewName, located, false);

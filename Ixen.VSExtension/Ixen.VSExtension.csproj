@@ -63,6 +63,11 @@
     <Compile Include="Diagnostics\Xnl\XnlErrorTagger.cs" />
     <Compile Include="Diagnostics\Xnl\XnlErrorTaggerProvider.cs" />
     <Compile Include="Navigation\Xnl\XnlGoToDefinitionHandler.cs" />
+    <Compile Include="SignatureHelp\Xnl\XnlParameter.cs" />
+    <Compile Include="SignatureHelp\Xnl\XnlSignature.cs" />
+    <Compile Include="SignatureHelp\Xnl\XnlSignatureHelpCommandHandler.cs" />
+    <Compile Include="SignatureHelp\Xnl\XnlSignatureHelpSource.cs" />
+    <Compile Include="SignatureHelp\Xnl\XnlSignatureHelpSourceProvider.cs" />
     <Compile Include="QuickInfo\Xnl\XnlQuickInfoSource.cs" />
     <Compile Include="QuickInfo\Xnl\XnlQuickInfoSourceProvider.cs" />
     <Compile Include="Completion\Xnl\XnlCatalogs.cs" />

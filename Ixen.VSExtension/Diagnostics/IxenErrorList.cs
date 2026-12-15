@@ -39,7 +39,7 @@ namespace Ixen.VSExtension.Diagnostics
             {
                 Remove(provider, path);
 
-                foreach (LanguageError error in errors)
+                foreach (LanguageError error in errors.Where(e => !IsCompilerError(e)))
                 {
                     ITextSnapshotLine line = snapshot.GetLineFromPosition(Math.Min(error.Index, snapshot.Length));
                     var task = new ErrorTask
@@ -75,6 +75,9 @@ namespace Ixen.VSExtension.Diagnostics
 
             Remove(_provider, path);
         }
+
+        internal static bool IsCompilerError(LanguageError error)
+            => error.Code != null && error.Code.StartsWith(LanguageErrorTagger.COMPILER_PREFIX, StringComparison.Ordinal);
 
         private ErrorListProvider Provider()
         {

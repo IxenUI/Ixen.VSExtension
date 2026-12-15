@@ -14,7 +14,7 @@ namespace Ixen.VSExtension.Diagnostics
     {
         protected const int DELAY = 400;
 
-        private const string COMPILER_PREFIX = "CS";
+        internal const string COMPILER_PREFIX = "CS";
 
         internal sealed class Result
         {
@@ -82,7 +82,7 @@ namespace Ixen.VSExtension.Diagnostics
 
                 string type = error.Severity == LanguageErrorSeverity.Warning
                     ? PredefinedErrorTypeNames.Warning
-                    : error.Code != null && error.Code.StartsWith(COMPILER_PREFIX, StringComparison.Ordinal)
+                    : IxenErrorList.IsCompilerError(error)
                         ? PredefinedErrorTypeNames.CompilerError
                         : PredefinedErrorTypeNames.SyntaxError;
 

@@ -70,6 +70,12 @@
     <Compile Include="Navigation\Xns\XnsGoToDefinitionHandler.cs" />
     <Compile Include="QuickInfo\Xns\XnsQuickInfoSource.cs" />
     <Compile Include="QuickInfo\Xns\XnsQuickInfoSourceProvider.cs" />
+    <Compile Include="Rename\RenameDialog.cs" />
+    <Compile Include="Rename\Xnl\RoslynXnlRename.cs" />
+    <Compile Include="Rename\Xnl\XnlRenameCommandHandler.cs" />
+    <Compile Include="Rename\Xnl\XnlRenamer.cs" />
+    <Compile Include="Rename\Xnl\XnlRenameTarget.cs" />
+    <Compile Include="Rename\Xns\XnsRenameCommandHandler.cs" />
     <Compile Include="SignatureHelp\Xnl\XnlParameter.cs" />
     <Compile Include="SignatureHelp\Xnl\XnlSignature.cs" />
     <Compile Include="SignatureHelp\Xnl\XnlSignatureHelpCommandHandler.cs" />
